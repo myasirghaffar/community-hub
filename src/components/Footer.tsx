@@ -1,7 +1,10 @@
 import { Link } from "react-router-dom";
 import { Heart } from "lucide-react";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 const Footer = () => {
+  const { t } = useLanguage();
+
   return (
     <footer className="border-t border-border/40 bg-muted/30">
       <div className="container mx-auto px-4 py-8">
@@ -18,7 +21,7 @@ const Footer = () => {
 
           {/* Copyright */}
           <p className="text-sm text-muted-foreground flex items-center gap-1">
-            Made with <Heart className="h-4 w-4 text-accent fill-accent" /> © {new Date().getFullYear()}
+            Made with <Heart className="h-4 w-4 text-accent fill-accent" /> © {new Date().getFullYear()} {t("allRightsReserved")}
           </p>
 
           {/* Links */}
@@ -27,13 +30,13 @@ const Footer = () => {
               to="/details"
               className="text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
-              Details
+              {t("details")}
             </Link>
             <Link
               to="/auth"
               className="text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
-              Sign In
+              {t("signIn")}
             </Link>
           </div>
         </div>
