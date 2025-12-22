@@ -4,10 +4,13 @@ import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { useLanguage } from "@/i18n/LanguageContext";
+import { cn } from "@/lib/utils";
 
 const Details = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [zoom, setZoom] = useState(100);
+  const { t, isRTL } = useLanguage();
   
   // Placeholder - will be replaced with actual PDF from backend
   const pdfUrl = "/placeholder.pdf";
@@ -28,16 +31,19 @@ const Details = () => {
         <div className="mb-8">
           <Link 
             to="/" 
-            className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-4"
+            className={cn(
+              "inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-4",
+              isRTL && "flex-row-reverse"
+            )}
           >
-            <ChevronLeft className="h-4 w-4" />
-            Back to Home
+            <ChevronLeft className={cn("h-4 w-4", isRTL && "rotate-180")} />
+            {t("home")}
           </Link>
           <h1 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-2">
-            Documentation
+            {t("detailsTitle")}
           </h1>
           <p className="text-muted-foreground text-lg">
-            View and download our comprehensive documentation.
+            {t("detailsDesc")}
           </p>
         </div>
 
@@ -54,10 +60,10 @@ const Details = () => {
                     onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
                     disabled={currentPage <= 1}
                   >
-                    <ChevronLeft className="h-4 w-4" />
+                    <ChevronLeft className={cn("h-4 w-4", isRTL && "rotate-180")} />
                   </Button>
                   <span className="text-sm text-muted-foreground">
-                    Page {currentPage} of {totalPages}
+                    {t("page")} {currentPage} {t("of")} {totalPages}
                   </span>
                   <Button
                     variant="ghost"
@@ -65,7 +71,7 @@ const Details = () => {
                     onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
                     disabled={currentPage >= totalPages}
                   >
-                    <ChevronRight className="h-4 w-4" />
+                    <ChevronRight className={cn("h-4 w-4", isRTL && "rotate-180")} />
                   </Button>
                 </div>
                 
@@ -94,11 +100,10 @@ const Details = () => {
                       <FileText className="h-12 w-12 text-accent" />
                     </div>
                     <h3 className="font-display text-xl font-semibold text-foreground mb-2">
-                      PDF Viewer
+                      {t("pdfPlaceholder")}
                     </h3>
                     <p className="text-muted-foreground max-w-md">
-                      The PDF document will be displayed here once uploaded via the admin panel. 
-                      Users can view, navigate, and download the document.
+                      {t("pdfPlaceholderDesc")}
                     </p>
                   </div>
                 </div>
@@ -111,16 +116,16 @@ const Details = () => {
             {/* Download Card */}
             <Card className="elevated-card">
               <CardHeader>
-                <CardTitle className="font-display text-lg">Download PDF</CardTitle>
+                <CardTitle className="font-display text-lg">{t("downloadPdf")}</CardTitle>
                 <CardDescription>
-                  Get a copy of the full documentation.
+                  {t("detailsDesc")}
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <a href={pdfUrl} download>
                   <Button variant="accent" className="w-full gap-2">
                     <Download className="h-4 w-4" />
-                    Download PDF
+                    {t("downloadPdf")}
                   </Button>
                 </a>
               </CardContent>
@@ -129,22 +134,22 @@ const Details = () => {
             {/* Quick Links */}
             <Card className="elevated-card">
               <CardHeader>
-                <CardTitle className="font-display text-lg">Quick Links</CardTitle>
+                <CardTitle className="font-display text-lg">{t("quickLinks")}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-2">
                 <Link to="/">
                   <Button variant="ghost" className="w-full justify-start">
-                    Home
+                    {t("home")}
                   </Button>
                 </Link>
                 <Link to="/auth">
                   <Button variant="ghost" className="w-full justify-start">
-                    Sign In
+                    {t("signIn")}
                   </Button>
                 </Link>
                 <a href="https://discord.gg/example" target="_blank" rel="noopener noreferrer">
                   <Button variant="ghost" className="w-full justify-start">
-                    Join Discord
+                    {t("joinDiscord")}
                   </Button>
                 </a>
               </CardContent>
