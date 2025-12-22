@@ -130,7 +130,7 @@ const Carousel = ({ slides, autoPlayInterval = 60000, className }: CarouselProps
     <div
       ref={containerRef}
       className={cn(
-        "relative w-full overflow-hidden rounded-2xl group",
+        "relative w-full overflow-hidden rounded-xl shadow-lg group",
         className
       )}
       onMouseEnter={() => setIsHovered(true)}
@@ -167,7 +167,7 @@ const Carousel = ({ slides, autoPlayInterval = 60000, className }: CarouselProps
                 className="h-full w-full object-cover"
                 draggable={false}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-foreground/20 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-foreground/10 to-transparent" />
             </div>
           </div>
         ))}
@@ -179,41 +179,41 @@ const Carousel = ({ slides, autoPlayInterval = 60000, className }: CarouselProps
           <Button
             variant="ghost"
             size="icon"
-            className="absolute left-4 top-1/2 -translate-y-1/2 bg-card/80 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-200 hover:bg-card shadow-lg"
+            className="absolute left-3 top-1/2 -translate-y-1/2 h-9 w-9 bg-background/90 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all duration-200 hover:bg-background shadow-md"
             onClick={(e) => {
               e.stopPropagation();
               goToPrevious();
             }}
             aria-label="Previous slide"
           >
-            <ChevronLeft className="h-5 w-5" />
+            <ChevronLeft className="h-4 w-4" />
           </Button>
           <Button
             variant="ghost"
             size="icon"
-            className="absolute right-4 top-1/2 -translate-y-1/2 bg-card/80 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-200 hover:bg-card shadow-lg"
+            className="absolute right-3 top-1/2 -translate-y-1/2 h-9 w-9 bg-background/90 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all duration-200 hover:bg-background shadow-md"
             onClick={(e) => {
               e.stopPropagation();
               goToNext();
             }}
             aria-label="Next slide"
           >
-            <ChevronRight className="h-5 w-5" />
+            <ChevronRight className="h-4 w-4" />
           </Button>
         </>
       )}
 
       {/* Dots Indicator */}
       {slides.length > 1 && (
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
+        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
           {slides.map((_, index) => (
             <button
               key={index}
               className={cn(
-                "h-2 rounded-full transition-all duration-300",
+                "h-1.5 rounded-full transition-all duration-200",
                 index === currentIndex
-                  ? "w-8 bg-card"
-                  : "w-2 bg-card/50 hover:bg-card/70"
+                  ? "w-6 bg-background"
+                  : "w-1.5 bg-background/50 hover:bg-background/70"
               )}
               onClick={(e) => {
                 e.stopPropagation();

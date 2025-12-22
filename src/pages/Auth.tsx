@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useSearchParams, Link } from "react-router-dom";
+import { useSearchParams, Link, useNavigate } from "react-router-dom";
 import { Mail, Lock, User, ArrowRight, ChevronLeft, Heart, Users } from "lucide-react";
 import Layout from "@/components/Layout";
 import { Button } from "@/components/ui/button";
@@ -12,6 +12,7 @@ import { useToast } from "@/hooks/use-toast";
 
 const Auth = () => {
   const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
   const initialMode = searchParams.get("mode") === "register" ? "register" : "login";
   const [activeTab, setActiveTab] = useState(initialMode);
   const [isLoading, setIsLoading] = useState(false);
@@ -35,13 +36,24 @@ const Auth = () => {
     e.preventDefault();
     setIsLoading(true);
     
-    // Placeholder - will be replaced with actual auth
+    // Dummy authentication - accepts any email/password
     setTimeout(() => {
+      // Store auth state
+      localStorage.setItem("isAuthenticated", "true");
+      localStorage.setItem("userEmail", loginEmail);
+      localStorage.setItem("userName", loginEmail.split("@")[0]);
+      
       toast({
-        title: "Login functionality",
-        description: "Backend authentication will be connected soon.",
+        title: "Login successful",
+        description: "Welcome back! Redirecting to your dashboard...",
       });
+      
       setIsLoading(false);
+      
+      // Redirect to dashboard
+      setTimeout(() => {
+        navigate("/dashboard");
+      }, 500);
     }, 1000);
   };
 
@@ -59,13 +71,24 @@ const Auth = () => {
 
     setIsLoading(true);
     
-    // Placeholder - will be replaced with actual auth
+    // Dummy registration - accepts any credentials
     setTimeout(() => {
+      // Store auth state
+      localStorage.setItem("isAuthenticated", "true");
+      localStorage.setItem("userEmail", registerEmail);
+      localStorage.setItem("userName", registerName);
+      
       toast({
-        title: "Registration functionality",
-        description: "Backend authentication will be connected soon.",
+        title: "Registration successful",
+        description: "Welcome! Redirecting to your dashboard...",
       });
+      
       setIsLoading(false);
+      
+      // Redirect to dashboard
+      setTimeout(() => {
+        navigate("/dashboard");
+      }, 500);
     }, 1000);
   };
 
@@ -83,10 +106,10 @@ const Auth = () => {
 
           <Card className="elevated-card">
             <CardHeader className="text-center pb-2">
-              <div className="h-14 w-14 rounded-2xl bg-primary flex items-center justify-center mx-auto mb-4">
-                <span className="text-primary-foreground font-display font-bold text-2xl">L</span>
+              <div className="h-14 w-14 rounded-lg bg-primary flex items-center justify-center mx-auto mb-4">
+                <span className="text-primary-foreground font-display font-bold text-xl">B</span>
               </div>
-              <CardTitle className="font-display text-2xl">Welcome</CardTitle>
+              <CardTitle className="font-display text-2xl">Welcome to BookHub</CardTitle>
               <CardDescription>
                 Sign in to your account or create a new one
               </CardDescription>
@@ -135,8 +158,8 @@ const Auth = () => {
 
                     <Button 
                       type="submit" 
-                      variant="accent" 
-                      className="w-full gap-2"
+                      variant="default" 
+                      className="w-full gap-1.5"
                       disabled={isLoading}
                     >
                       {isLoading ? "Signing in..." : "Sign In"}
@@ -247,8 +270,8 @@ const Auth = () => {
 
                     <Button 
                       type="submit" 
-                      variant="accent" 
-                      className="w-full gap-2"
+                      variant="default" 
+                      className="w-full gap-1.5"
                       disabled={isLoading}
                     >
                       {isLoading ? "Creating account..." : "Create Account"}
