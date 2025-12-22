@@ -9,6 +9,7 @@ import { useEffect } from "react";
 const Details = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [zoom, setZoom] = useState(100);
+  const { t, isRTL } = useLanguage();
   
   // Placeholder - will be replaced with actual PDF from backend
   const pdfUrl = "/placeholder.pdf";
@@ -35,8 +36,8 @@ const Details = () => {
             to="/" 
             className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors mb-4"
           >
-            <ChevronLeft className="h-4 w-4" />
-            Back to Home
+            <ChevronLeft className={cn("h-4 w-4", isRTL && "rotate-180")} />
+            {t("home")}
           </Link>
           <h1 className="font-display text-2xl md:text-3xl font-semibold text-foreground mb-2">
             Documentation

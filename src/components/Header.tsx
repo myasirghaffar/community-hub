@@ -3,6 +3,8 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X, User, LogIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/i18n/LanguageContext";
+import LanguageSwitcher from "./LanguageSwitcher";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -60,7 +62,7 @@ const Header = () => {
             <Link to="/auth?mode=register">
               <Button variant="default" size="sm" className="gap-1.5">
                 <User className="h-4 w-4" />
-                Register
+                {t("register")}
               </Button>
             </Link>
           </div>
@@ -96,17 +98,20 @@ const Header = () => {
                   {link.label}
                 </Link>
               ))}
+              <div className="px-4 py-2">
+                <LanguageSwitcher />
+              </div>
               <div className="flex gap-2 mt-4 px-4">
                 <Link to="/auth" className="flex-1" onClick={() => setIsMenuOpen(false)}>
                   <Button variant="outline" className="w-full gap-2">
-                    <LogIn className="h-4 w-4" />
-                    Sign In
+                    <LogIn className={cn("h-4 w-4", isRTL && "rotate-180")} />
+                    {t("signIn")}
                   </Button>
                 </Link>
                 <Link to="/auth?mode=register" className="flex-1" onClick={() => setIsMenuOpen(false)}>
                   <Button variant="accent" className="w-full gap-2">
                     <User className="h-4 w-4" />
-                    Register
+                    {t("register")}
                   </Button>
                 </Link>
               </div>
