@@ -9,6 +9,7 @@ import LanguageSwitcher from "./LanguageSwitcher";
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
+  const { t } = useLanguage();
   const isAuthenticated = localStorage.getItem("isAuthenticated") === "true";
 
   const navLinks = [
