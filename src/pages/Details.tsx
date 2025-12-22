@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { useEffect } from "react";
 
 const Details = () => {
   const [currentPage, setCurrentPage] = useState(1);
@@ -12,6 +13,10 @@ const Details = () => {
   // Placeholder - will be replaced with actual PDF from backend
   const pdfUrl = "/placeholder.pdf";
   const totalPages = 10; // Placeholder
+
+  useEffect(() => {
+    document.title = "Documentation | BookHub";
+  }, []);
 
   const handleZoomIn = () => {
     setZoom((prev) => Math.min(prev + 25, 200));

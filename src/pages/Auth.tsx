@@ -30,6 +30,7 @@ const Auth = () => {
 
   useEffect(() => {
     setActiveTab(initialMode);
+    document.title = initialMode === "register" ? "Register | BookHub" : "Sign In | BookHub";
   }, [initialMode]);
 
   const handleLogin = async (e: React.FormEvent) => {

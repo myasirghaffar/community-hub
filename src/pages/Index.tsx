@@ -1,6 +1,7 @@
 import Layout from "@/components/Layout";
 import Carousel from "@/components/Carousel";
 import Dashboard from "@/components/Dashboard";
+import { useEffect } from "react";
 
 // Placeholder carousel data - will be managed via backend
 const topCarouselSlides = [
@@ -57,12 +58,12 @@ const dashboardConfig = {
 };
 
 const Index = () => {
+  useEffect(() => {
+    document.title = "Home | BookHub - Multilingual Book Community";
+  }, []);
+
   return (
     <Layout>
-      {/* SEO Meta */}
-      <title>Home | BookHub Community</title>
-      <meta name="description" content="Join our multilingual book community. Access resources, connect with readers, and discover great books." />
-
       {/* Top Carousel - Hero Section */}
       <section className="py-8 md:py-10">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">

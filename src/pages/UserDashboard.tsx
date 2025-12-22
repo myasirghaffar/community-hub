@@ -28,6 +28,10 @@ const UserDashboard = () => {
   const userName = localStorage.getItem("userName") || "User";
   const userInitials = userName.split(" ").map(n => n[0]).join("").toUpperCase();
 
+  useState(() => {
+    document.title = `Dashboard | BookHub`;
+  });
+
   const handleLogout = () => {
     localStorage.removeItem("isAuthenticated");
     localStorage.removeItem("userEmail");
