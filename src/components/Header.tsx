@@ -9,26 +9,27 @@ import LanguageSwitcher from "./LanguageSwitcher";
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
-  const { t, isRTL } = useLanguage();
+  const isAuthenticated = localStorage.getItem("isAuthenticated") === "true";
 
   const navLinks = [
-    { href: "/", label: t("home") },
-    { href: "/details", label: t("details") },
+    { href: "/", label: "Home" },
+    { href: "/details", label: "Details" },
+    ...(isAuthenticated ? [{ href: "/dashboard", label: "Dashboard" }] : []),
   ];
 
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-xl">
-      <div className="container mx-auto px-4">
+    <header className="sticky top-0 z-50 w-full border-b border-border/20 bg-background/95 backdrop-blur-md">
+      <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-xl bg-primary flex items-center justify-center">
-              <span className="text-primary-foreground font-display font-bold text-lg">L</span>
+          <Link to="/" className="flex items-center gap-2.5 group">
+            <div className="h-9 w-9 rounded-lg bg-primary flex items-center justify-center transition-transform group-hover:scale-105">
+              <span className="text-primary-foreground font-display font-bold text-base">B</span>
             </div>
-            <span className="font-display font-semibold text-xl text-foreground">
-              Logo
+            <span className="font-display font-semibold text-lg text-foreground">
+              BookHub
             </span>
           </Link>
 
@@ -39,10 +40,10 @@ const Header = () => {
                 key={link.href}
                 to={link.href}
                 className={cn(
-                  "px-4 py-2 rounded-lg text-sm font-medium transition-colors",
+                  "px-4 py-2 rounded-md text-sm font-medium transition-all duration-200",
                   isActive(link.href)
-                    ? "bg-secondary text-secondary-foreground"
-                    : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                    ? "bg-secondary text-foreground"
+                    : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
                 )}
               >
                 {link.label}
@@ -50,17 +51,16 @@ const Header = () => {
             ))}
           </nav>
 
-          {/* Desktop Auth Buttons & Language Switcher */}
-          <div className="hidden md:flex items-center gap-3">
-            <LanguageSwitcher />
+          {/* Desktop Auth Buttons */}
+          <div className="hidden md:flex items-center gap-2">
             <Link to="/auth">
-              <Button variant="ghost" size="sm" className="gap-2">
-                <LogIn className={cn("h-4 w-4", isRTL && "rotate-180")} />
-                {t("signIn")}
+              <Button variant="ghost" size="sm" className="gap-1.5">
+                <LogIn className="h-4 w-4" />
+                Sign In
               </Button>
             </Link>
             <Link to="/auth?mode=register">
-              <Button variant="accent" size="sm" className="gap-2">
+              <Button variant="default" size="sm" className="gap-1.5">
                 <User className="h-4 w-4" />
                 {t("register")}
               </Button>

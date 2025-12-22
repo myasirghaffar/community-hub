@@ -1,47 +1,48 @@
 import Layout from "@/components/Layout";
 import Carousel from "@/components/Carousel";
 import Dashboard from "@/components/Dashboard";
+import { useEffect } from "react";
 
 // Placeholder carousel data - will be managed via backend
 const topCarouselSlides = [
   {
     id: "1",
-    imageUrl: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&h=800&fit=crop",
+    imageUrl: "/img1.png",
     targetUrl: "https://example.com/slide1",
-    alt: "Technology and innovation",
+    alt: "Community books and resources",
   },
   {
     id: "2",
-    imageUrl: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1920&h=800&fit=crop",
+    imageUrl: "/img2.png",
     targetUrl: "https://example.com/slide2",
-    alt: "Team collaboration",
+    alt: "Reading and learning together",
   },
   {
     id: "3",
-    imageUrl: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1920&h=800&fit=crop",
+    imageUrl: "/img3.png",
     targetUrl: "https://example.com/slide3",
-    alt: "Modern workspace",
+    alt: "Explore multilingual books",
   },
 ];
 
 const bottomCarouselSlides = [
   {
     id: "4",
-    imageUrl: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1920&h=800&fit=crop",
+    imageUrl: "/img1.png",
     targetUrl: "https://example.com/slide4",
-    alt: "Community gathering",
+    alt: "Join our reading community",
   },
   {
     id: "5",
-    imageUrl: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=1920&h=800&fit=crop",
+    imageUrl: "/img2.png",
     targetUrl: "https://example.com/slide5",
-    alt: "Team meeting",
+    alt: "Discover new books",
   },
   {
     id: "6",
-    imageUrl: "https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1920&h=800&fit=crop",
+    imageUrl: "/img3.png",
     targetUrl: "https://example.com/slide6",
-    alt: "Creative workspace",
+    alt: "Share your favorite reads",
   },
 ];
 
@@ -57,20 +58,22 @@ const dashboardConfig = {
 };
 
 const Index = () => {
+  useEffect(() => {
+    document.title = "Home | BookHub - Multilingual Book Community";
+  }, []);
+
   return (
     <Layout>
-      {/* SEO Meta */}
-      <title>Home | Your Community Platform</title>
-      <meta name="description" content="Join our community platform. Access resources, connect with others, and stay updated with the latest content." />
-
-      {/* Top Carousel */}
-      <section className="pt-6 px-4 md:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
+      {/* Top Carousel - Hero Section */}
+      <section className="py-8 md:py-10">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <Carousel 
             slides={topCarouselSlides} 
             autoPlayInterval={60000}
-            className="shadow-xl"
           />
+          <p className="text-xs text-muted-foreground text-center mt-3">
+            Carousel images — Editable per language via admin panel
+          </p>
         </div>
       </section>
 
@@ -78,21 +81,23 @@ const Index = () => {
       <Dashboard config={dashboardConfig} />
 
       {/* Bottom Carousel */}
-      <section className="pb-16 px-4 md:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-8">
-            <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-2">
-              More from Our Community
+      <section className="py-8 md:py-10">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+          <div className="text-center mb-6">
+            <h2 className="font-display text-2xl md:text-3xl font-semibold text-foreground mb-2">
+              Featured Content
             </h2>
-            <p className="text-muted-foreground">
-              Explore more content and updates
+            <p className="text-sm text-muted-foreground">
+              Explore curated selections and community highlights
             </p>
           </div>
           <Carousel 
             slides={bottomCarouselSlides} 
             autoPlayInterval={60000}
-            className="shadow-xl"
           />
+          <p className="text-xs text-muted-foreground text-center mt-3">
+            Content configurable per language
+          </p>
         </div>
       </section>
     </Layout>
