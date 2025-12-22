@@ -17,14 +17,10 @@ build
 .vercel
 
 # Environment variables
-.env
-.env.local
-.env.production
 .env.*.local
 *.local
 
 # Editor directories and files
-.vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
@@ -42,3 +38,4 @@ coverage
 .cache
 .temp
 *.tsbuildinfo
+config.bat
